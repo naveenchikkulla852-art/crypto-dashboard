@@ -1,0 +1,308 @@
+.ecosystem {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.ecosystem__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eco__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.eco__orb--1 {
+  width: 500px;
+  height: 500px;
+  top: -100px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.1) 0%, transparent 70%);
+}
+
+.eco__orb--2 {
+  width: 400px;
+  height: 400px;
+  bottom: -100px;
+  left: -50px;
+  background: radial-gradient(circle, rgba(240, 180, 41, 0.07) 0%, transparent 70%);
+}
+
+.eco__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124, 77, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 77, 255, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+}
+
+/* Grid */
+.ecosystem__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* Card */
+.eco-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px 28px 28px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eco-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eco-card--active {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+
+.eco-card__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.eco-card--active .eco-card__glow {
+  opacity: 1;
+}
+
+.eco-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eco-card__icon {
+  width: 72px;
+  height: 72px;
+  border: 1px solid;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.02);
+  flex-shrink: 0;
+  transition: transform 0.4s;
+}
+
+.eco-card--active .eco-card__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.eco-card__tag {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid;
+  border-radius: 100px;
+}
+
+.eco-card__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.eco-card__desc {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* Features */
+.eco-card__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eco-feature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid;
+  border-radius: 100px;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  background: rgba(255,255,255,0.02);
+  transition: background 0.3s;
+}
+
+.eco-feature__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.eco-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--eco-color, white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.eco-card__btn:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--eco-color);
+  transform: translateX(3px);
+}
+
+.eco-card__border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.eco-card--active .eco-card__border {
+  opacity: 1;
+}
+
+/* Connection section */
+.ecosystem__connect {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+}
+
+.connect__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.connect__hub {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 180, 41, 0.2);
+  background: rgba(240, 180, 41, 0.04);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.connect__label {
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.5px;
+  max-width: 120px;
+}
+
+.connect__stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--border-color);
+  flex: 1;
+}
+
+.connect__stat {
+  flex: 1;
+  background: rgba(12, 12, 36, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.cstat__value {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cstat__label {
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .ecosystem__grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto 60px;
+  }
+
+  .ecosystem__connect {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .connect__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ecosystem { padding: 70px 0; }
+  .connect__stats { grid-template-columns: 1fr; border: none; gap: 12px; background: none; }
+  .connect__stat { border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); }
+  .ecosystem__connect { padding: 24px; }
+}
